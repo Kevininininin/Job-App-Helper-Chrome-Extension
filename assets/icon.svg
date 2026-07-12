@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Work suitcase icon">
+  <rect width="128" height="128" rx="28" fill="#22a06b"/>
+  <rect x="25" y="43" width="78" height="58" rx="9" fill="#ffffff"/>
+  <path d="M49 43V35c0-5 4-9 9-9h12c5 0 9 4 9 9v8h-8v-7h-18v7z" fill="#ffffff"/>
+  <path d="M25 61h78v12H25z" fill="#d7f5e5"/>
+  <path d="M58 59h12v17H58z" fill="#22a06b"/>
+  <path d="M25 73h78v19c0 5-4 9-9 9H34c-5 0-9-4-9-9z" fill="#ffffff"/>
+  <path d="M25 73h78" fill="none" stroke="#22a06b" stroke-width="5"/>
+</svg>

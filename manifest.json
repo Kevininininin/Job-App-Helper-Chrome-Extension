@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Local Job Application Helper",
+  "version": "0.1.0",
+  "description": "Review and fill repetitive job application fields with a local Ollama model.",
+  "permissions": ["storage", "sidePanel", "activeTab", "scripting"],
+  "host_permissions": ["http://127.0.0.1:11434/*", "http://localhost:11434/*"],
+  "background": { "service_worker": "src/background.js", "type": "module" },
+  "action": {
+    "default_title": "Open Job Application Helper",
+    "default_icon": {
+      "16": "assets/icon-16.png",
+      "32": "assets/icon-32.png",
+      "48": "assets/icon-48.png",
+      "128": "assets/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icon-16.png",
+    "32": "assets/icon-32.png",
+    "48": "assets/icon-48.png",
+    "128": "assets/icon-128.png"
+  },
+  "side_panel": { "default_path": "src/panel/panel.html" },
+  "content_scripts": [{
+    "matches": ["<all_urls>"],
+    "js": ["src/content.js"],
+    "run_at": "document_idle"
+  }]
+}
