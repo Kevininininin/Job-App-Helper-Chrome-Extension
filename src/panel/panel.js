@@ -9,7 +9,7 @@ const tellTab = async (message) => {
   try { return await chrome.tabs.sendMessage(tab.id, message); }
   catch (error) {
     if (!String(error?.message).includes("Receiving end does not exist")) throw error;
-    if (!/^https?:/i.test(tab.url || "")) throw new Error("This page does not allow extensions. Open the job application in a regular http/https tab.");
+    if (!/^https?:/i.test(tab.url || "")) throw new Error("This page does not allow extensions. Open the job application in a regular http/https tab, then refresh the page.");
     try {
       await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["src/content.js"] });
       return await chrome.tabs.sendMessage(tab.id, message);
@@ -50,8 +50,9 @@ function renderResults() {
     const number = document.createElement("strong"); number.className = "field-index"; number.textContent = `${index + 1}.`;
     const body = document.createElement("div");
     const q = document.createElement("div"); q.className = "question"; q.textContent = field?.title || field?.question || "Unlabelled field";
+    const locate = document.createElement("button"); locate.textContent = "Show"; locate.title = "Show this question on the page"; locate.style.cssText = "padding:3px 7px;margin-left:7px;font-size:11px"; locate.onclick = async () => { const response = await tellTab({ type: "LOCATE_FIELD", fieldId: result.fieldId }); if (!response?.ok) $("message").textContent = "This field is no longer available. Scan the page again."; }; q.append(" ", locate);
     const details = document.createElement("div"); details.className = "question-details muted"; details.style.fontSize = "11px"; details.style.fontWeight = "400"; details.textContent = field?.details || field?.question || "";
-    const answer = document.createElement("div"); answer.className = "answer"; answer.style.fontWeight = "700"; answer.textContent = result.value || "No grounded answer";
+    const answer = document.createElement("div"); answer.className = "answer"; answer.style.fontWeight = "700"; answer.textContent = result.value || field?.currentValue || "No grounded answer";
     const meta = document.createElement("div"); meta.className = "meta"; meta.textContent = `${result.status.replace("_", " ")} · ${Math.round(result.confidence * 100)}%${result.sensitive ? " · sensitive" : ""}${result.explanation ? ` · ${result.explanation}` : ""}`;
     body.append(q, details, answer, meta); row.append(check, number, body); card.append(row); root.append(card);
   }

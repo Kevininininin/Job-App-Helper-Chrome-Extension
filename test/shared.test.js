@@ -24,6 +24,11 @@ test("rejects fabricated source evidence", () => {
   const result = validateResults({ results: [{ fieldId: "f1", status: "proposed", value: "University of Michigan", confidence: .9, profileEvidence: [], sourceEvidence: ["Made up quote"], explanation: "" }] }, fields, { facts: [] }, "Different source")[0];
   assert.equal(result.status, "unanswered");
 });
+test("allows the model to intentionally preserve a prepopulated value", () => {
+  const currentFields = [{ fieldId: "f1", question: "Country code", type: "text", currentValue: "+1", options: [], sensitive: false }];
+  const result = validateResults({ results: [{ fieldId: "f1", status: "proposed", value: "+1", confidence: .9, profileEvidence: [], sourceEvidence: [], explanation: "Existing value is appropriate" }] }, currentFields, { facts: [] }, "")[0];
+  assert.equal(result.status, "proposed"); assert.equal(result.value, "+1");
+});
 test("extracts reviewable facts from resume contact text", () => {
   const facts = extractDraftFacts(`Kevin (Jinghan) Wu\nUX Designer based in Ann Arbor, MI.\nEmail: kevinwuu@umich.edu\nNumber: (352) 999-2210\nLinkedIn: linkedin.com/in/kevinwuu`);
   assert.deepEqual(Object.fromEntries(facts.map(({ label, value }) => [label, value])), {
